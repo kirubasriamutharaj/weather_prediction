@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Indian Weather Prediction</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌤️ Indian Weather Prediction</h1>
+
+    <p>Predict Tomorrow's Weather Using Machine Learning</p>
+
+    <form action="/predict" method="POST">
+
+        <label>Average Temperature (°C)</label>
+        <input type="number" step="any"
+        name="tavg" value="28.5" required>
+
+        <label>Minimum Temperature (°C)</label>
+        <input type="number" step="any"
+        name="tmin" value="24" required>
+
+        <label>Maximum Temperature (°C)</label>
+        <input type="number" step="any"
+        name="tmax" value="33" required>
+
+        <label>Today's Rainfall (mm)</label>
+        <input type="number" step="any" min="0"
+        name="prcp" value="2" required>
+
+        <button type="submit">
+            Predict Weather
+        </button>
+
+    </form>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if temperature is defined %}
+
+    <div class="result">
+
+        <h2>🌦️ Prediction Results</h2>
+
+        <h3>Tomorrow's Maximum Temperature</h3>
+        <h2>{{ temperature }} °C</h2>
+
+        <h3>Rainfall Probability</h3>
+        <h2>{{ probability }}%</h2>
+
+        <h3>{{ rain_result }}</h3>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
