@@ -1,7 +1,9 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Indian Weather Prediction</title>
 
     <link rel="stylesheet"
@@ -10,59 +12,160 @@
 
 <body>
 
-<div class="container">
+<div class="dashboard">
 
-    <h1>🌤️ Indian Weather Prediction</h1>
-
-    <p>Predict Tomorrow's Weather Using Machine Learning</p>
-
-    <form action="/predict" method="POST">
-
-        <label>Average Temperature (°C)</label>
-        <input type="number" step="any"
-        name="tavg" value="28.5" required>
-
-        <label>Minimum Temperature (°C)</label>
-        <input type="number" step="any"
-        name="tmin" value="24" required>
-
-        <label>Maximum Temperature (°C)</label>
-        <input type="number" step="any"
-        name="tmax" value="33" required>
-
-        <label>Today's Rainfall (mm)</label>
-        <input type="number" step="any" min="0"
-        name="prcp" value="2" required>
-
-        <button type="submit">
-            Predict Weather
-        </button>
-
-    </form>
-
-    {% if error %}
-        <div class="error">
-            {{ error }}
+    <header class="header">
+        <div>
+            <h1>Weather Prediction</h1>
+            <p>Machine Learning Based Weather Forecast</p>
         </div>
-    {% endif %}
+        <span class="status">ML Powered</span>
+    </header>
 
-    {% if temperature is defined %}
+    <main class="main-content">
 
-    <div class="result">
+        <!-- LEFT SECTION -->
+        <section class="left-panel">
 
-        <h2>🌦️ Prediction Results</h2>
+            <div class="location">
+                <span>YOUR LOCATION</span>
+                <h2>Chennai, India</h2>
+                <p>Historical-data-based prediction</p>
+            </div>
 
-        <h3>Tomorrow's Maximum Temperature</h3>
-        <h2>{{ temperature }} °C</h2>
+            <div class="weather-icon">☁️</div>
 
-        <h3>Rainfall Probability</h3>
-        <h2>{{ probability }}%</h2>
+            <h2 class="weather-title">Weather Analysis</h2>
+            <p class="subtitle">
+                Enter today's weather information
+            </p>
 
-        <h3>{{ rain_result }}</h3>
+            <form action="/predict" method="POST">
 
-    </div>
+                <label>Average Temperature (°C)</label>
+                <input type="number" step="any"
+                name="tavg" value="28.5" required>
 
-    {% endif %}
+                <label>Minimum Temperature (°C)</label>
+                <input type="number" step="any"
+                name="tmin" value="24" required>
+
+                <label>Maximum Temperature (°C)</label>
+                <input type="number" step="any"
+                name="tmax" value="33" required>
+
+                <label>Today's Rainfall (mm)</label>
+                <input type="number" step="any" min="0"
+                name="prcp" value="2" required>
+
+                <button type="submit">
+                    Predict Weather →
+                </button>
+
+            </form>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+        </section>
+
+
+        <!-- RIGHT SECTION -->
+        <section class="right-panel">
+
+            <h2>Prediction Overview</h2>
+            <p class="subtitle">
+                Tomorrow's predicted weather
+            </p>
+
+            <div class="prediction-grid">
+
+                <div class="prediction-card temperature-card">
+                    <span>🌡️</span>
+                    <p>Maximum Temperature</p>
+
+                    {% if temperature is defined %}
+                    <h2>{{ temperature }} °C</h2>
+                    {% else %}
+                    <h2>-- °C</h2>
+                    {% endif %}
+
+                    <small>Linear Regression</small>
+                </div>
+
+
+                <div class="prediction-card rainfall-card">
+                    <span>🌧️</span>
+                    <p>Rainfall Probability</p>
+
+                    {% if probability is defined %}
+                    <h2>{{ probability }}%</h2>
+                    {% else %}
+                    <h2>-- %</h2>
+                    {% endif %}
+
+                    <small>Logistic Regression</small>
+                </div>
+
+            </div>
+
+
+            <div class="result-section">
+
+                <h2>Weather Results</h2>
+
+                {% if temperature is defined %}
+
+                    <div class="result-item">
+                        <span>Tomorrow's Temperature</span>
+                        <strong>{{ temperature }} °C</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Rainfall Probability</span>
+                        <strong>{{ probability }}%</strong>
+                    </div>
+
+                    <div class="rain-result">
+                        🌦️ {{ rain_result }}
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-result">
+                        <span>☀️</span>
+                        <p>
+                            Enter weather details and click
+                            Predict Weather to view results.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="info-box">
+                <h3>About this prediction</h3>
+                <p>
+                    Temperature is predicted using Linear
+                    Regression, while rainfall is classified
+                    using Logistic Regression.
+                </p>
+                <p>
+                    The models were trained using historical
+                    Chennai weather data.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Indian Weather Prediction System | Machine Learning Project
+    </footer>
 
 </div>
 
